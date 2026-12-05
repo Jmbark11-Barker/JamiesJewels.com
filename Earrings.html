@@ -4,18 +4,19 @@
   <title>Jamie's Jewels - Earrings</title>
   <meta charset="utf-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="jewels.css">
+  <link rel="stylesheet" href="Jewels.css">
 </head>
 <body>
   <div id="wrapper"> 
     <header>
-      <h1><a href="jjindex.html">Jamie's Jewels</a></h1>
+      <h1><a href="JJindex.html">Jamie's Jewels</a></h1>
+      <p class="tagline">Handcrafted Jewelry &bull; Buy 3, Get 1 FREE</p>
     </header>
     
     <nav>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="Earrings.html">Earrings</a></li>
+        <li><a href="JJindex.html">Home</a></li>
+        <li><a href="Earrings.html" class="active">Earrings</a></li>
         <li><a href="Necklaces.html">Necklaces</a></li>
         <li><a href="Bracelets.html">Bracelets</a></li>
         <li><a href="Sets.html">Sets</a></li>
@@ -24,10 +25,18 @@
     
     <main>
       <h2>Handcrafted Earrings Collection</h2>
-      <p>
+      <p class="intro-text">
         Explore our collection of handcrafted resin earrings designed for vibrant everyday style and special occasions. Each pair is lightweight, durable, and thoughtfully made with hypoallergenic hardware to give you unique, affordable artisan jewelry.
       </p>
 
+      <div class="video-feature">
+        <video controls muted loop playsinline>
+          <source src="earrings-clips.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="product-grid">
       <!-- Earring Item 1 -->
       <section>
         <img src="Earrings 1.jpeg" alt="Glittery Blue Resin Snowflake Earrings" width="100%" height="auto">
@@ -135,12 +144,84 @@
           Shimmering ocean-blue glitter resin oval cabochons adorned with sculpted silver-plated crescent man-in-the-moon charms, creating an enchanting mystical aesthetic that reflects light beautifully on delicate silver French ear wires.
         </p>
       </section>
+
+      </div>
+
+      <!-- Custom Earrings Order -->
+      <section class="custom-order">
+        <h3>Design Your Own Custom Earrings</h3>
+        <p>
+          Want a one-of-a-kind pair made just for you? Fill out the form below with your favorite shapes, colors, and hardware, and your request will be sent straight to Jamie!
+        </p>
+        <form class="custom-order-form" action="mailto:Jamie@barker.com" method="post" enctype="text/plain" onsubmit="sendCustomOrder(event, 'Earrings')">
+          <div>
+            <label for="ear-name">Your Name *</label>
+            <input type="text" id="ear-name" name="Customer Name" required placeholder="Jane Doe">
+          </div>
+          <div>
+            <label for="ear-email">Your Email *</label>
+            <input type="email" id="ear-email" name="Customer Email" required placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="ear-phone">Phone Number (Optional)</label>
+            <input type="tel" id="ear-phone" name="Phone Number" placeholder="480-555-1234">
+          </div>
+          <div>
+            <label for="ear-shape">Preferred Shape / Style *</label>
+            <select id="ear-shape" name="Shape / Style" required>
+              <option value="">-- Choose a style --</option>
+              <option value="Butterfly">Butterfly</option>
+              <option value="Heart / Tiered Hearts">Heart / Tiered Hearts</option>
+              <option value="Star / Celestial Moon">Star / Celestial Moon</option>
+              <option value="Snowflake">Snowflake</option>
+              <option value="Sunburst">Sunburst</option>
+              <option value="Cat / Animal">Cat / Animal</option>
+              <option value="Oval Cameo">Oval Cameo</option>
+              <option value="Other (describe below)">Other (describe below)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ear-colors">Colors &amp; Glitter Preferences *</label>
+            <input type="text" id="ear-colors" name="Colors &amp; Glitter" required placeholder="e.g., Aqua blue with silver holographic glitter">
+          </div>
+          <div>
+            <label for="ear-hardware">Hook / Hardware Preference *</label>
+            <select id="ear-hardware" name="Hardware Preference" required>
+              <option value="Hypoallergenic Silver Hooks">Hypoallergenic Silver Hooks</option>
+              <option value="Gold-Plated Hooks">Gold-Plated Hooks</option>
+              <option value="Sterling Silver">Sterling Silver</option>
+              <option value="Clip-On">Clip-On</option>
+            </select>
+          </div>
+          <div>
+            <label for="ear-notes">Additional Details or Inspiration</label>
+            <textarea id="ear-notes" name="Additional Details" placeholder="Tell us about any special charms, occasions, or matching pieces you have in mind..."></textarea>
+          </div>
+          <button type="submit">Email My Custom Earrings Request</button>
+        </form>
+      </section>
     </main>
     
     <footer>
-      Copyright &copy; 2022 Jamie's Jewels<br>
+      Copyright &copy; 2022&ndash;2026 Jamie's Jewels<br>
       <a href="mailto:Jamie@barker.com">Jamie@barker.com</a>
     </footer>
   </div>
+  <script>
+    function sendCustomOrder(event, itemType) {
+      event.preventDefault();
+      var form = event.target;
+      var formData = new FormData(form);
+      var lines = ["New Custom " + itemType + " Request from Jamie's Jewels Website:", ""];
+      formData.forEach(function(value, key) {
+        if (value.trim() !== "") {
+          lines.push(key + ": " + value.trim());
+        }
+      });
+      var subject = encodeURIComponent("Custom " + itemType + " Order Request");
+      var body = encodeURIComponent(lines.join("\n"));
+      window.location.href = "mailto:Jamie@barker.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
 </body>
 </html>
